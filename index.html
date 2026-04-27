@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS 圖片練習 - 修正不重疊版</title>
+    <style>
+        /* 1. 讓內容在螢幕中間，並確保不會擠成一團 */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f8f8f8;
+            font-family: sans-serif;
+        }
+
+        /* 新增：外層容器，負責排列三張圖 */
+        .image-container {
+            display: flex;       /* 使用彈性佈局 */
+            align-items: center; /* 垂直居中 */
+            justify-content: center;
+            width: 90%;          /* 設定容器寬度 */
+            max-width: 1200px;
+            gap: 20px;           /* 設定圖片之間的固定間距，確保不重疊 */
+        }
+
+        img { display: block; }
+
+        /* 所有長方形圖片的共同設定 */
+        .rect-img {
+            width: 33%;
+            height: 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 左圖：不變形 + 圓角 18px */
+        .img-left {
+            border-radius: 18px;
+            object-fit: cover; 
+        }
+
+        /* 右圖：變形 (Distorted) */
+        .img-right {
+            border-radius: 0; 
+            object-fit: fill; 
+        }
+
+        /* 中圖：圓形風景 */
+        .img-center {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px solid #fff;
+            flex-shrink: 0;      /* 防止圓圈被左右圖片擠扁 */
+            /* 移除之前的負 margin，改用 gap 來控制距離 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="image-container">
+        
+        <img src="https://cdn2.ettoday.net/images/864/d864212.jpg" alt="Left" class="rect-img img-left">
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg_UyNkA7le0tIt49HRTN3Sy-GmgidspW0gQ&s" alt="Center" class="img-center">
+
+        <img src="https://cdn2.ettoday.net/images/864/d864212.jpg" alt="Right" class="rect-img img-right">
+
+    </div>
+
+</body>
+</html>
